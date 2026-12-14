@@ -171,5 +171,5 @@ export const SITE_CONFIG = {
   tel: 'tel:+919072769547',
   mailto: 'mailto:sahapathika@gmail.com',
   logo: '/Site-logo1.svg',
-  baseUrl: 'https://sahapathika-holidays.vercel.app',
+  baseUrl: 'https://sahapathika.com',
 };

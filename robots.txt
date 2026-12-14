@@ -3,4 +3,4 @@ Allow: /
 Disallow: /debug.html
 Disallow: /old_packages.html
 
-Sitemap: https://sahapathika-holidays.vercel.app/sitemap.xml
+Sitemap: https://sahapathika.com/sitemap.xml

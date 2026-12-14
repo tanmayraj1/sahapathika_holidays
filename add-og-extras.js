@@ -10,7 +10,7 @@ files.forEach(file => {
 
   // We want to add og:url, og:image:width, og:image:height right after og:type
   if (!content.includes('og:url')) {
-    const url = `https://sahapathika-holidays.vercel.app/${file}`;
+    const url = `https://sahapathika.com/${file}`;
     const extras = `
   <meta property="og:url" content="${url}">
   <meta property="og:image:width" content="1200">

@@ -13,7 +13,7 @@ files.forEach(file => {
   // Actually, the simplest is to just change the form action to formsubmit.co
   // Let's replace the form tag
   const oldFormStr = '<form class="subscribe" action="#" method="post">';
-  const newFormStr = '<form class="subscribe" action="https://formsubmit.co/adarsh@rytful.com" method="POST">\n            <input type="hidden" name="_captcha" value="false">\n            <input type="hidden" name="_next" value="https://sahapathika-holidays.vercel.app/">\n            <input type="hidden" name="_subject" value="New Footer Newsletter Subscription">';
+  const newFormStr = '<form class="subscribe" action="https://formsubmit.co/adarsh@rytful.com" method="POST">\n            <input type="hidden" name="_captcha" value="false">\n            <input type="hidden" name="_next" value="https://sahapathika.com/">\n            <input type="hidden" name="_subject" value="New Footer Newsletter Subscription">';
   
   if (content.includes(oldFormStr)) {
       content = content.replace(oldFormStr, newFormStr);

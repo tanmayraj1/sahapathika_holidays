@@ -9,8 +9,8 @@ files.forEach(file => {
   let content = fs.readFileSync(filePath, 'utf-8');
 
   // Replace Pinterest and Cloudfront URLs with local absolute URLs
-  // e.g. https://d2ol7oe51mr4n9.cloudfront.net/.../4f690bd1-...png -> https://sahapathika-holidays.vercel.app/og-images/default.png
-  // e.g. https://i.pinimg.com/.../some.jpg -> https://sahapathika-holidays.vercel.app/og-images/slug.jpg
+  // e.g. https://d2ol7oe51mr4n9.cloudfront.net/.../4f690bd1-...png -> https://sahapathika.com/og-images/default.png
+  // e.g. https://i.pinimg.com/.../some.jpg -> https://sahapathika.com/og-images/slug.jpg
 
   const slugMatch = content.match(/slug:\s*'([^']+)'/);
   const slug = slugMatch ? slugMatch[1] : null;
@@ -20,9 +20,9 @@ files.forEach(file => {
     if (url.includes('pinimg.com')) {
       let ext = url.split('.').pop();
       if (ext.length > 4) ext = 'jpg';
-      return `<meta property="og:image" content="https://sahapathika-holidays.vercel.app/og-images/${slug}.${ext}">`;
+      return `<meta property="og:image" content="https://sahapathika.com/og-images/${slug}.${ext}">`;
     } else {
-      return `<meta property="og:image" content="https://sahapathika-holidays.vercel.app/og-images/default.png">`;
+      return `<meta property="og:image" content="https://sahapathika.com/og-images/default.png">`;
     }
   });
 
