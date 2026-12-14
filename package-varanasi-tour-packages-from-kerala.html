@@ -3212,6 +3212,7 @@
           <form class="subscribe" action="https://formsubmit.co/sahapathika@gmail.com" method="POST">
             <input type="hidden" name="_captcha" value="false">
             <input type="hidden" name="_next" value="https://sahapathika.com/">
+            <input type="hidden" name="_url" value="https://sahapathika.com/package-varanasi-tour-packages-from-kerala.html">
             <input type="hidden" name="_subject" value="New Footer Newsletter Subscription">
             <label for="nl-email" class="sr-only">Email address</label>
             <input id="nl-email" type="email" name="email" placeholder="Leave your email" autocomplete="email" required>
@@ -5876,7 +5877,7 @@ class Component extends DCLogic {
         fetch('https://formsubmit.co/ajax/sahapathika@gmail.com', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-          body: JSON.stringify({ email: v, _subject: '10% Off Newsletter Subscription' })
+          body: JSON.stringify({ _url: 'https://sahapathika.com' + location.pathname + location.search, email: v, _subject: '10% Off Newsletter Subscription' })
         }).catch(() => {});
         this.setState({ subscribed: true });
       },
@@ -6050,7 +6051,7 @@ class Component extends DCLogic {
         fetch('https://formsubmit.co/ajax/sahapathika@gmail.com', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-          body: JSON.stringify({
+          body: JSON.stringify({ _url: 'https://sahapathika.com' + location.pathname + location.search,
             name: this.state.form.name,
             phone: this.state.form.phone,
             email: this.state.form.email,
@@ -6282,60 +6283,6 @@ class Component extends DCLogic {
 </script>
 
 
-<script>
-  document.body.addEventListener('submit', function(e) {
-    var form = e.target;
-    if (form && form.matches && form.matches('form.subscribe')) {
-      e.preventDefault();
-      var emailInput = form.querySelector('input[type="email"]');
-      var email = emailInput ? emailInput.value : '';
-      
-      var existingErr = form.querySelector('.nl-error');
-      if (existingErr) existingErr.remove();
-
-      if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-        var err = document.createElement('div');
-        err.className = 'nl-error';
-        err.style.color = '#C4362C';
-        err.style.fontSize = '12.5px';
-        err.style.marginTop = '10px';
-        err.style.fontWeight = '600';
-        err.textContent = 'Please enter a valid email address.';
-        form.appendChild(err);
-        return;
-      }
-
-      var btn = form.querySelector('button');
-      if (btn) {
-        btn.disabled = true;
-        btn.style.opacity = '0.5';
-      }
-
-      fetch('https://formsubmit.co/ajax/sahapathika@gmail.com', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify({
-          email: email,
-          _subject: 'New Footer Newsletter Subscription'
-        })
-      }).then(function() {
-        form.innerHTML = '<div style="color:#2F7A63;font-weight:700;font-size:14.5px;padding:12px 0;">Thank you for subscribing!</div>';
-      }).catch(function() {
-        var err = document.createElement('div');
-        err.className = 'nl-error';
-        err.style.color = '#C4362C';
-        err.style.fontSize = '12.5px';
-        err.style.marginTop = '10px';
-        err.textContent = 'Something went wrong. Please try again.';
-        form.appendChild(err);
-        if (btn) {
-          btn.disabled = false;
-          btn.style.opacity = '1';
-        }
-      });
-    }
-  });
-</script>
 
   <script>
     window.addEventListener('pageshow', function(e) {
@@ -6371,7 +6318,7 @@ class Component extends DCLogic {
       var inp = f.querySelector('input[type="email"]'), v = (inp.value || '').trim();
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) { inp.focus(); inp.setCustomValidity('Please enter a valid email address.'); inp.reportValidity(); inp.setCustomValidity(''); return; }
       var done = function () { f.innerHTML = '<p style="margin:0;padding:14px 0;font-weight:700">Thank you — you\'re on the list.</p>'; };
-      fetch('https://formsubmit.co/ajax/sahapathika@gmail.com', { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify({ email: v, _subject: 'New newsletter sign-up (website footer)', _template: 'table' }) }).then(done, done);
+      fetch('https://formsubmit.co/ajax/sahapathika@gmail.com', { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify({ _url: 'https://sahapathika.com' + location.pathname + location.search, email: v, _subject: 'New newsletter sign-up (website footer)', _template: 'table' }) }).then(done, done);
     });
   })();
 </script>
