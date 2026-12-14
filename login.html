@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign in – Sahapathika Holidays</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Sign in to Sahapathika Holidays to save tour packages to your wishlist.">
+<link rel="icon" type="image/svg+xml" href="Site-logo1.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Plus+Jakarta+Sans:wght@300..800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --primary:#E5483D; --primary-dark:#C4362C; --primary-light:#FDE8E4;
+    --bg:#FAF6EF; --surface:#FFFFFF; --ink:#16211D; --ink-soft:#3A4A44;
+    --mint:#DCEEE7; --mint-ink:#2F7A63; --gold-deep:#B5822A;
+    --text:#1B1A17; --muted:#6B655C; --line:rgba(22,33,29,.14);
+    --ease:cubic-bezier(.2,.7,.3,1);
+  }
+  *,*::before,*::after { box-sizing:border-box; }
+  html,body { margin:0; }
+  body { min-height:100vh; background:var(--bg); color:var(--text); font:400 15.5px/1.6 'Plus Jakarta Sans',system-ui,sans-serif; -webkit-font-smoothing:antialiased; }
+  a { color:var(--primary-dark); }
+
+  .lg { min-height:100vh; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.05fr); }
+  .lg-art { position:relative; overflow:hidden; background:var(--ink); color:#FAF6EF; display:flex; flex-direction:column; justify-content:flex-end; padding:48px; }
+  .lg-art img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:0; }
+  .lg-art::after { content:""; position:absolute; inset:0; z-index:0; background:linear-gradient(180deg,rgba(22,33,29,.05) 0%,rgba(22,33,29,.2) 35%,rgba(22,33,29,.92) 78%,rgba(22,33,29,.96) 100%); }
+  .lg-art > :not(img) { position:relative; z-index:1; }
+  .lg-art small { font-size:11px; font-weight:800; letter-spacing:.24em; color:#FF8B80; text-transform:uppercase; }
+  .lg-art h2 { font:400 clamp(32px,3.4vw,46px)/1.1 'Fraunces',serif; letter-spacing:-.02em; margin:12px 0 14px; max-width:460px; }
+  .lg-art h2 em { font-style:italic; color:#FF8B80; }
+  .lg-art p { margin:0; max-width:420px; color:rgba(250,246,239,.82); }
+  .lg-art ul { list-style:none; padding:0; margin:22px 0 0; display:grid; gap:10px; font-weight:600; font-size:14px; }
+  .lg-art li { display:flex; gap:10px; align-items:center; }
+  .lg-art li span { width:26px; height:26px; border-radius:99px; background:rgba(250,246,239,.14); display:grid; place-items:center; font-size:13px; }
+
+  .lg-main { display:flex; flex-direction:column; padding:28px clamp(20px,5vw,64px); }
+  .lg-top { display:flex; align-items:center; justify-content:space-between; gap:16px; }
+  .lg-logo { display:flex; align-items:center; gap:14px; text-decoration:none; color:inherit; }
+  .lg-logo img { height:44px; width:auto; }
+  .lg-back { font-size:14px; font-weight:700; text-decoration:none; color:var(--ink-soft); display:inline-flex; gap:6px; align-items:center; padding:10px 4px; }
+  .lg-back:hover { color:var(--primary-dark); }
+
+  .lg-card { width:100%; max-width:440px; margin:auto; padding:40px 0; }
+  .lg-kicker { font-size:11px; font-weight:800; letter-spacing:.24em; color:var(--gold-deep); text-transform:uppercase; }
+  .lg-card h1 { font:400 clamp(32px,4vw,42px)/1.1 'Fraunces',serif; letter-spacing:-.02em; margin:10px 0 8px; }
+  .lg-card h1 em { font-style:italic; color:var(--primary); }
+  .lg-sub { margin:0 0 24px; color:var(--ink-soft); }
+
+  .lg-wish { display:flex; gap:14px; align-items:center; background:var(--surface); border-radius:18px; padding:10px; margin:0 0 24px; box-shadow:0 12px 32px -18px rgba(22,33,29,.3); }
+  .lg-wish img { width:74px; height:60px; object-fit:cover; border-radius:12px; flex:0 0 auto; background:#F3EDE2; }
+  .lg-wish div { font-size:13.5px; color:var(--ink-soft); line-height:1.45; }
+  .lg-wish b { display:block; font:500 16px/1.3 'Fraunces',serif; color:var(--text); }
+  .lg-wish svg { width:20px; height:20px; color:var(--primary); flex:0 0 auto; margin-left:auto; margin-right:6px; }
+
+  .lg-tabs { display:grid; grid-template-columns:1fr 1fr; background:#F1EADD; border-radius:999px; padding:4px; margin-bottom:22px; }
+  .lg-tabs button { border:0; background:none; border-radius:999px; padding:11px 10px; font:700 14px/1 'Plus Jakarta Sans',sans-serif; color:var(--ink-soft); cursor:pointer; transition:background .25s,color .25s,box-shadow .25s; }
+  .lg-tabs button[aria-selected="true"] { background:var(--surface); color:var(--text); box-shadow:0 6px 16px -10px rgba(22,33,29,.4); }
+
+
+  .lg-field { margin-bottom:14px; }
+  .lg-field label { display:block; font-size:13px; font-weight:700; margin-bottom:7px; color:var(--text); }
+  .lg-input { position:relative; }
+  .lg-input input { width:100%; min-height:50px; border-radius:14px; border:1.5px solid var(--line); background:var(--surface); padding:0 16px; font:500 15px 'Plus Jakarta Sans',sans-serif; color:var(--text); outline:none; transition:border-color .2s,box-shadow .2s; }
+  .lg-input input:focus { border-color:var(--primary); box-shadow:0 0 0 4px rgba(229,72,61,.14); }
+  .lg-input input[aria-invalid="true"] { border-color:var(--primary-dark); }
+  .lg-input input.has-eye { padding-right:52px; }
+  .lg-eye { position:absolute; right:6px; top:50%; transform:translateY(-50%); width:40px; height:40px; border:0; background:none; border-radius:10px; cursor:pointer; color:var(--muted); display:grid; place-items:center; }
+  .lg-eye:hover { color:var(--text); }
+  .lg-hint { font-size:12.5px; color:var(--muted); margin-top:6px; }
+  .lg-ferr { font-size:12.5px; color:var(--primary-dark); font-weight:600; margin-top:6px; }
+  .lg-row { display:flex; justify-content:flex-end; margin:-4px 0 14px; }
+  .lg-link { border:0; background:none; padding:6px 0; font:700 13px/1 'Plus Jakarta Sans',sans-serif; color:var(--primary-dark); cursor:pointer; }
+  .lg-link:hover { text-decoration:underline; }
+
+  .lg-submit { width:100%; min-height:52px; border:0; border-radius:999px; background:var(--primary); color:#fff; font:700 15px/1 'Plus Jakarta Sans',sans-serif; cursor:pointer; margin-top:6px; transition:background .2s,transform .2s,box-shadow .25s; display:flex; align-items:center; justify-content:center; gap:10px; }
+  .lg-submit:hover { background:var(--primary-dark); transform:scale(1.02); box-shadow:0 12px 26px -12px rgba(229,72,61,.8); }
+  .lg-submit[disabled] { opacity:.6; cursor:wait; transform:none; box-shadow:none; }
+  .lg-spin { width:17px; height:17px; border-radius:99px; border:2.5px solid rgba(255,255,255,.45); border-top-color:#fff; animation:spin .8s linear infinite; }
+
+  .lg-alert { border-radius:14px; padding:12px 14px; font-size:14px; font-weight:600; margin-bottom:16px; }
+  .lg-alert.err { background:var(--primary-light); color:var(--primary-dark); }
+  .lg-alert.ok  { background:var(--mint); color:var(--mint-ink); }
+  .lg-alert:empty { display:none; }
+
+  .lg-fine { margin-top:22px; font-size:12.5px; color:var(--muted); text-align:center; }
+  .lg-done { text-align:center; padding:12px 0; }
+  .lg-done .ic { width:64px; height:64px; border-radius:99px; background:var(--mint); color:var(--mint-ink); display:grid; place-items:center; margin:0 auto 18px; }
+
+  [hidden] { display:none !important; }
+  .lg-view { animation:rise .45s var(--ease) both; }
+  @keyframes rise { from { opacity:0; transform:translateY(12px); } to { opacity:1; transform:none; } }
+  @keyframes spin { to { transform:rotate(360deg); } }
+
+  @media (max-width:900px) {
+    .lg { grid-template-columns:1fr; }
+    .lg-art { display:none; }
+    .lg-card { padding:28px 0 40px; margin-top:12px; }
+  }
+  @media (prefers-reduced-motion:reduce) { *,*::before,*::after { animation:none !important; transition:none !important; } }
+</style>
+</head>
+<body>
+<div class="lg">
+  <aside class="lg-art" aria-hidden="true">
+    <img src="packages_cards/kashmir(lake_boat).jpg" alt="">
+    <small>Sahapathika Holidays · Since 2015</small>
+    <h2>Keep the journeys you <em>dream</em> of</h2>
+    <p>Save packages while you plan with family, then send us your shortlist for prices on your dates.</p>
+    <ul>
+      <li><span>♡</span>Save yatras and holidays in one tap</li>
+      <li><span>⟲</span>Your wishlist follows you on every device</li>
+      <li><span>✆</span>Share your shortlist with us on WhatsApp</li>
+    </ul>
+  </aside>
+
+  <main class="lg-main">
+    <div class="lg-top">
+      <a class="lg-logo" href="index.html"><img src="Site-logo1.svg" alt="Sahapathika Holidays – home"></a>
+      <a class="lg-back" id="lg-back" href="index.html">← Back to site</a>
+    </div>
+
+    <div class="lg-card">
+      <div id="lg-wish" class="lg-wish" hidden>
+        <span id="lg-wish-img" hidden></span>
+        <div>Sign in to save<b id="lg-wish-title"></b>to your wishlist.</div>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.4C1.4 7.7 3.6 4 7.2 4c2 0 3.6 1.1 4.8 2.8C13.2 5.1 14.8 4 16.8 4c3.6 0 5.8 3.7 4.5 7.1-1.8 4.8-9.3 9.4-9.3 9.4Z" fill="currentColor"/></svg>
+      </div>
+
+      <!-- Sign in / Create account -->
+      <section id="v-auth" class="lg-view" hidden>
+        <div class="lg-kicker" id="lg-kicker">Welcome back</div>
+        <h1 id="lg-h1">Sign in to your <em>wishlist</em></h1>
+        <p class="lg-sub" id="lg-sub">Save packages and pick up where you left off.</p>
+
+        <div class="lg-tabs" role="tablist" aria-label="Account">
+          <button type="button" role="tab" id="tab-in" aria-selected="true" aria-controls="v-auth">Sign in</button>
+          <button type="button" role="tab" id="tab-up" aria-selected="false" aria-controls="v-auth">Create account</button>
+        </div>
+
+
+        <form id="f-auth" novalidate>
+          <div class="lg-alert" id="a-auth" role="alert" aria-live="assertive"></div>
+          <div class="lg-field" id="fld-name" hidden>
+            <label for="in-name">Your name</label>
+            <div class="lg-input"><input id="in-name" name="name" autocomplete="name" maxlength="80"></div>
+          </div>
+          <div class="lg-field">
+            <label for="in-email">Email</label>
+            <div class="lg-input"><input id="in-email" name="email" type="email" inputmode="email" autocomplete="email" required></div>
+            <div class="lg-ferr" id="e-email" hidden></div>
+          </div>
+          <div class="lg-field">
+            <label for="in-pass">Password</label>
+            <div class="lg-input">
+              <input id="in-pass" class="has-eye" name="password" type="password" autocomplete="current-password" required minlength="8">
+              <button type="button" class="lg-eye" data-eye="in-pass" aria-label="Show password" aria-pressed="false">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.8"/></svg>
+              </button>
+            </div>
+            <div class="lg-hint" id="h-pass" hidden>At least 8 characters.</div>
+            <div class="lg-ferr" id="e-pass" hidden></div>
+          </div>
+          <div class="lg-row" id="row-forgot"><button type="button" class="lg-link" id="go-forgot">Forgot password?</button></div>
+          <button type="submit" class="lg-submit" id="b-auth">Sign in</button>
+        </form>
+        <p class="lg-fine">By continuing you agree to our <a href="terms.html">Terms</a> and <a href="privacy.html">Privacy Policy</a>.</p>
+      </section>
+
+      <!-- Forgot password -->
+      <section id="v-forgot" class="lg-view" hidden>
+        <div class="lg-kicker">Reset password</div>
+        <h1>Forgot your <em>password?</em></h1>
+        <p class="lg-sub">Enter your email and we’ll send you a link to set a new one.</p>
+        <form id="f-forgot" novalidate>
+          <div class="lg-alert" id="a-forgot" role="alert" aria-live="assertive"></div>
+          <div class="lg-field">
+            <label for="in-femail">Email</label>
+            <div class="lg-input"><input id="in-femail" type="email" inputmode="email" autocomplete="email" required></div>
+          </div>
+          <button type="submit" class="lg-submit" id="b-forgot">Send reset link</button>
+        </form>
+        <div class="lg-row" style="justify-content:center;margin-top:16px"><button type="button" class="lg-link" data-back>← Back to sign in</button></div>
+      </section>
+
+      <!-- Set new password (from reset email) -->
+      <section id="v-reset" class="lg-view" hidden>
+        <div class="lg-kicker">Almost there</div>
+        <h1>Set a new <em>password</em></h1>
+        <p class="lg-sub">Choose a password you haven’t used here before.</p>
+        <form id="f-reset" novalidate>
+          <div class="lg-alert" id="a-reset" role="alert" aria-live="assertive"></div>
+          <div class="lg-field">
+            <label for="in-npass">New password</label>
+            <div class="lg-input">
+              <input id="in-npass" class="has-eye" type="password" autocomplete="new-password" required minlength="8">
+              <button type="button" class="lg-eye" data-eye="in-npass" aria-label="Show password" aria-pressed="false">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.8"/></svg>
+              </button>
+            </div>
+            <div class="lg-hint">At least 8 characters.</div>
+          </div>
+          <button type="submit" class="lg-submit" id="b-reset">Save new password</button>
+        </form>
+      </section>
+
+      <!-- Messages: check inbox / not configured / redirecting -->
+      <section id="v-msg" class="lg-view lg-done" hidden>
+        <div class="ic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3" stroke="currentColor" stroke-width="1.8"/><path d="m4 7 8 6 8-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="lg-kicker" id="m-kicker"></div>
+        <h1 id="m-h1"></h1>
+        <p class="lg-sub" id="m-sub"></p>
+        <div class="lg-row" style="justify-content:center"><button type="button" class="lg-link" id="m-back" data-back>← Back to sign in</button></div>
+      </section>
+    </div>
+  </main>
+</div>
+
+<script src="./vendor/supabase.js"></script>
+<script src="./auth-config.js"></script>
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var params = new URLSearchParams(location.search);
+  var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+  /* ---- where to go afterwards: same-site relative paths only (no open redirect) ---- */
+  function safeNext(v) {
+    v = (v || '').trim();
+    if (!v || /^[a-z][a-z0-9+.-]*:/i.test(v) || v.indexOf('//') === 0 || v.indexOf('\\') !== -1) return 'index.html';
+    v = v.replace(/^\/+/, '');
+    if (/^login\.html/i.test(v)) return 'index.html';
+    return v || 'index.html';
+  }
+  var NEXT = safeNext(params.get('next'));
+  var WISH = (params.get('wish') || '').toLowerCase();
+  if (!/^[a-z0-9-]{1,120}$/.test(WISH)) WISH = '';
+  var SNAP = { slug: WISH, title: params.get('t') || '', photo: params.get('p') || '', duration: params.get('d') || '', region: params.get('r') || '' };
+  if (SNAP.photo && /^[a-z][a-z0-9+.-]*:|^\/\//i.test(SNAP.photo)) SNAP.photo = '';   // local images only
+
+  $('lg-back').href = NEXT;
+
+  if (WISH) {
+    $('lg-wish').hidden = false;
+    $('lg-wish-title').textContent = SNAP.title || 'this package';
+    if (SNAP.photo) { var im = document.createElement('img'); im.src = SNAP.photo; im.alt = ''; $('lg-wish-img').replaceWith(im); }
+  }
+
+  /* ---- url for Supabase redirects back to this page, keeping the pending wish ---- */
+  function backUrl(extra) {
+    var u = new URL(location.href);
+    u.hash = '';
+    ['code', 'error', 'error_code', 'error_description', 'mode'].forEach(function (k) { u.searchParams.delete(k); });
+    if (extra) Object.keys(extra).forEach(function (k) { u.searchParams.set(k, extra[k]); });
+    return u.toString();
+  }
+
+  /* ---- views ---- */
+  var views = ['v-auth', 'v-forgot', 'v-reset', 'v-msg'];
+  function show(id) { views.forEach(function (v) { $(v).hidden = v !== id; }); }
+  function message(kicker, h1, sub, canGoBack) {
+    $('m-kicker').textContent = kicker; $('m-h1').innerHTML = h1; $('m-sub').textContent = sub;
+    $('m-back').hidden = !canGoBack;
+    show('v-msg');
+  }
+  function alertMsg(id, text, ok) { var a = $(id); a.textContent = text || ''; a.className = 'lg-alert ' + (ok ? 'ok' : 'err'); }
+  function busy(btn, on, label) {
+    btn.disabled = on;
+    if (on) { btn._label = btn.innerHTML; btn.innerHTML = '<span class="lg-spin" aria-hidden="true"></span>' + (label || 'Please wait…'); }
+    else if (btn._label) btn.innerHTML = btn._label;
+  }
+
+  var CFG = window.SH_SUPABASE || {};
+  if (!(CFG.url && CFG.anonKey && window.supabase)) {
+    message('Coming soon', 'Accounts are <em>almost ready</em>',
+      'We’re setting up sign-in for wishlists. Meanwhile, message us on WhatsApp and we’ll help you plan.', false);
+    return;
+  }
+
+  var sb = window.supabase.createClient(CFG.url, CFG.anonKey, {
+    auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, flowType: 'pkce' }
+  });
+
+  /* ---- friendly errors ---- */
+  function friendly(err) {
+    var m = (err && (err.message || err.error_description)) || '';
+    var code = (err && err.code) || '';
+    if (/invalid login credentials/i.test(m) || code === 'invalid_credentials') return 'That email and password don’t match. Try again or reset your password.';
+    if (/email not confirmed/i.test(m) || code === 'email_not_confirmed') return 'Please confirm your email first — check your inbox for our link.';
+    if (/already registered|already exists/i.test(m) || code === 'user_already_exists') return 'An account with this email already exists. Sign in instead.';
+    if (/rate limit|too many/i.test(m) || code === 'over_email_send_rate_limit') return 'Too many attempts. Please wait a minute and try again.';
+    if (/password/i.test(m) && /(short|weak|at least)/i.test(m)) return 'Please choose a stronger password (at least 8 characters).';
+    if (/fetch|network/i.test(m)) return 'You seem to be offline. Check your connection and try again.';
+    return m || 'Something went wrong. Please try again.';
+  }
+
+  /* ---- after a successful sign-in: save the pending package, then go back ---- */
+  var finishing = false;
+  function finish() {
+    if (finishing) return;
+    finishing = true;
+    message('Signed in', 'Taking you <em>back</em>…', WISH ? 'Saving “' + (SNAP.title || 'your package') + '” to your wishlist.' : '', false);
+    var save = WISH
+      ? sb.from('wishlist').upsert({ slug: WISH, title: SNAP.title || null, photo: SNAP.photo || null,
+          duration: SNAP.duration || null, region: SNAP.region || null }, { onConflict: 'user_id,slug' })
+      : Promise.resolve({});
+    Promise.resolve(save).then(function (r) {
+      if (r && r.error) console.warn('[wishlist] could not save pending package', r.error.message);
+      location.replace(NEXT);
+    }, function () { location.replace(NEXT); });
+  }
+
+  /* ---- auth tabs ---- */
+  var mode = params.get('tab') === 'signup' ? 'up' : 'in';
+  function setMode(m) {
+    mode = m;
+    var up = m === 'up';
+    $('tab-in').setAttribute('aria-selected', String(!up));
+    $('tab-up').setAttribute('aria-selected', String(up));
+    $('fld-name').hidden = !up;
+    $('row-forgot').hidden = up;
+    $('h-pass').hidden = !up;
+    $('in-pass').setAttribute('autocomplete', up ? 'new-password' : 'current-password');
+    $('b-auth').textContent = up ? 'Create account' : 'Sign in';
+    $('lg-kicker').textContent = up ? 'New here?' : 'Welcome back';
+    $('lg-h1').innerHTML = up ? 'Create your <em>account</em>' : 'Sign in to your <em>wishlist</em>';
+    $('lg-sub').textContent = up ? 'It takes a minute — then save any package with one tap.' : 'Save packages and pick up where you left off.';
+    alertMsg('a-auth', '');
+    clearFieldErrors();
+  }
+  $('tab-in').onclick = function () { setMode('in'); };
+  $('tab-up').onclick = function () { setMode('up'); };
+
+  function fieldErr(id, input, text) {
+    var e = $(id); e.textContent = text || ''; e.hidden = !text;
+    $(input).setAttribute('aria-invalid', text ? 'true' : 'false');
+    if (text) $(input).setAttribute('aria-describedby', id); else $(input).removeAttribute('aria-describedby');
+  }
+  function clearFieldErrors() { fieldErr('e-email', 'in-email', ''); fieldErr('e-pass', 'in-pass', ''); }
+
+  /* ---- show / hide password ---- */
+  document.querySelectorAll('[data-eye]').forEach(function (b) {
+    b.onclick = function () {
+      var i = $(b.getAttribute('data-eye')), on = i.type === 'password';
+      i.type = on ? 'text' : 'password';
+      b.setAttribute('aria-pressed', String(on));
+      b.setAttribute('aria-label', on ? 'Hide password' : 'Show password');
+    };
+  });
+
+  /* ---- email + password ---- */
+  $('f-auth').onsubmit = function (e) {
+    e.preventDefault();
+    clearFieldErrors(); alertMsg('a-auth', '');
+    var email = $('in-email').value.trim(), pass = $('in-pass').value, name = $('in-name').value.trim();
+    var bad = false;
+    if (!EMAIL_RE.test(email)) { fieldErr('e-email', 'in-email', 'Please enter a valid email address.'); bad = true; }
+    if (!pass) { fieldErr('e-pass', 'in-pass', 'Please enter your password.'); bad = true; }
+    else if (mode === 'up' && pass.length < 8) { fieldErr('e-pass', 'in-pass', 'Use at least 8 characters.'); bad = true; }
+    if (bad) { (document.querySelector('[aria-invalid="true"]') || {}).focus && document.querySelector('[aria-invalid="true"]').focus(); return; }
+
+    var btn = $('b-auth');
+    busy(btn, true, mode === 'up' ? 'Creating account…' : 'Signing in…');
+    var req = mode === 'up'
+      ? sb.auth.signUp({ email: email, password: pass, options: { emailRedirectTo: backUrl(), data: name ? { full_name: name } : {} } })
+      : sb.auth.signInWithPassword({ email: email, password: pass });
+    req.then(function (r) {
+      if (r.error) { busy(btn, false); alertMsg('a-auth', friendly(r.error)); return; }
+      if (mode === 'up' && !r.data.session) {
+        busy(btn, false);
+        // Supabase returns a user with no identities when the email is already registered.
+        if (r.data.user && r.data.user.identities && r.data.user.identities.length === 0) {
+          alertMsg('a-auth', 'An account with this email already exists. Sign in instead.');
+          setTimeout(function () { setMode('in'); $('in-email').value = email; $('in-pass').focus(); }, 0);
+          return;
+        }
+        message('Check your inbox', 'Confirm your <em>email</em>',
+          'We sent a link to ' + email + '. Open it on this device to finish' + (WISH ? ' — your package will be saved automatically.' : ' creating your account.'), true);
+        return;
+      }
+      finish();
+    }, function (err) { busy(btn, false); alertMsg('a-auth', friendly(err)); });
+  };
+
+  /* ---- forgot password ---- */
+  $('go-forgot').onclick = function () { $('in-femail').value = $('in-email').value; alertMsg('a-forgot', ''); show('v-forgot'); $('in-femail').focus(); };
+  document.querySelectorAll('[data-back]').forEach(function (b) { b.onclick = function () { show('v-auth'); setMode(mode); }; });
+  $('f-forgot').onsubmit = function (e) {
+    e.preventDefault();
+    var email = $('in-femail').value.trim(), btn = $('b-forgot');
+    if (!EMAIL_RE.test(email)) { alertMsg('a-forgot', 'Please enter a valid email address.'); return; }
+    busy(btn, true, 'Sending…');
+    sb.auth.resetPasswordForEmail(email, { redirectTo: backUrl({ mode: 'reset' }) }).then(function (r) {
+      busy(btn, false);
+      if (r.error) { alertMsg('a-forgot', friendly(r.error)); return; }
+      alertMsg('a-forgot', 'If an account exists for ' + email + ', a reset link is on its way.', true);
+    });
+  };
+
+  /* ---- set new password ---- */
+  var recovering = params.get('mode') === 'reset';
+  $('f-reset').onsubmit = function (e) {
+    e.preventDefault();
+    var pass = $('in-npass').value, btn = $('b-reset');
+    if (pass.length < 8) { alertMsg('a-reset', 'Use at least 8 characters.'); return; }
+    busy(btn, true, 'Saving…');
+    sb.auth.updateUser({ password: pass }).then(function (r) {
+      busy(btn, false);
+      if (r.error) { alertMsg('a-reset', friendly(r.error)); return; }
+      recovering = false;
+      finish();
+    });
+  };
+
+  /* ---- errors handed back in the URL (expired or used links) ---- */
+  var urlErr = params.get('error_description') || new URLSearchParams(location.hash.slice(1)).get('error_description');
+
+  /* ---- boot ---- */
+  setMode(mode);
+  sb.auth.onAuthStateChange(function (evt, session) {
+    if (evt === 'PASSWORD_RECOVERY') { recovering = true; }
+    setTimeout(function () {
+      if (recovering && session) { show('v-reset'); $('in-npass').focus(); return; }
+      if (session && (evt === 'SIGNED_IN' || evt === 'INITIAL_SESSION')) { finish(); return; }
+      if (evt === 'INITIAL_SESSION' && !session) {
+        show('v-auth');
+        if (urlErr) alertMsg('a-auth', /expired|invalid/i.test(urlErr) ? 'That link has expired. Please try again.' : urlErr.replace(/\+/g, ' '));
+        else if (recovering) alertMsg('a-auth', 'That reset link has expired. Request a new one below.');
+        try { $('in-email').focus({ preventScroll: true }); } catch (e) {}
+      }
+    }, 0);
+  });
+})();
+</script>
+</body>
+</html>
